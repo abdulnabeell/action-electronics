@@ -3,6 +3,9 @@ import { site } from "@/config/site";
 import { locales, parseLocale } from "@/i18n/config";
 import { getAllProductSlugs, getCategoryTree } from "@/lib/catalog";
 
+// Refreshed like the pages, so products added after a build are listed too.
+export const revalidate = 300;
+
 // One entry per locale and page, each carrying hreflang alternates for the other locales.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, cats] = await Promise.all([getAllProductSlugs(), getCategoryTree("en")]);

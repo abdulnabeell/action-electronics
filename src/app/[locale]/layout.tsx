@@ -17,7 +17,8 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const arabic = Noto_Sans_Arabic({ subsets: ["arabic", "latin"], variable: "--font-arabic", display: "swap" });
 
 // Pages are statically generated per locale and revalidated; admin edits trigger on-demand revalidation.
-export const dynamicParams = false;
+// Never add `dynamicParams = false` here: it overrides every nested route, so products and categories added
+// after a build would 404 until the next deployment. Unknown locales are rejected by notFound() below.
 export const revalidate = 300;
 
 export function generateStaticParams() {
